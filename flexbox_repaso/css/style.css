@@ -1,0 +1,728 @@
+/* FUENTES */
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fonts/PlusJakartaSans-VariableFont_wght.ttf")
+         format("truetype");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================
+   VARIABLES
+   ========================== */
+
+:root {
+
+    /* Colores */
+    --coral-oscuro: #e11d48;
+    --coral-suave: #fff1f3;
+    --azul: #3b5bfd;
+    --azul-oscuro: #2541d8;
+    --texto-principal: #0f172a;
+    --texto-secundario: #475569;
+    --white: #ffffff;
+    --violeta: #a855df;
+
+    /* Tipografía */
+    --font-main: "Plus Jakarta Sans", sans-serif;
+    --fs-base: 1rem;
+    --fs-h1: 2.25rem;
+    --fs-h2: 1.75rem;
+    --fs-h3: 1.15rem;
+    --lh: 1.6;
+
+    /* Espaciados */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-xxl: 4rem;
+
+    /* Dimensiones */
+    --container-width: 1200px;
+    --hero-img-width: 24rem;
+    --footer-img-width: 12rem;
+    --gallery-ratio: 1 / 1;
+
+    /* Bordes */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-button: 2rem;
+}
+
+/* ==========================
+   RESET
+   ========================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================
+   ESTILOS GENERALES
+   ========================== */
+
+body {
+    font-family: var(--font-main);
+    font-size: var(--fs-base);
+    line-height: var(--lh);
+    color: var(--texto-principal);
+    background-color: var(--white);
+}
+
+h1 {
+    font-size: var(--fs-h1);
+    font-weight: 800;
+}
+
+h2 {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    color: var(--coral-oscuro);
+}
+
+h3 {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+}
+
+p {
+    color: var(--texto-secundario);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* Contenedor reutilizable */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+/* ==========================
+   DEGRADADO HEADER Y HERO
+   ========================== */
+
+.intro {
+    background: linear-gradient(
+        135deg,
+        var(--coral-oscuro),
+        var(--violeta),
+        var(--azul)
+    );
+
+    color: var(--white);
+}
+
+/* ==========================
+   HEADER - MOBILE FIRST
+   ========================== */
+
+.header {
+    padding: var(--space-md) 0;
+}
+
+/* Distribución del logo y navegación */
+
+.header__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+/* Distribución de los enlaces */
+
+.header__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.header__link {
+    color: var(--white);
+    font-weight: 600;
+}
+
+.header__link:hover {
+    text-decoration: underline;
+}
+
+/* Centrado del icono dentro de su caja */
+
+.header__logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+}
+
+/* ==========================
+   HERO - MOBILE FIRST
+   ========================== */
+
+.hero {
+    padding: var(--space-lg) 0;
+}
+
+/* Imagen encima del contenido */
+
+.hero__container {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+/* Imagen responsive */
+
+.hero__img {
+    width: 100%;
+    max-width: var(--hero-img-width);
+}
+
+/* Distribución de los textos y botón */
+
+.hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    width: 100%;
+}
+
+.hero__title {
+    line-height: 1.1;
+    color: var(--white);
+}
+
+.hero__description {
+    color: var(--white);
+}
+
+/* Etiqueta superior */
+
+.hero__badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-button);
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+}
+
+/* Botón Ver planes */
+
+.hero__button {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--azul-oscuro);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-button);
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.hero__button:hover {
+    background-color: var(--coral-suave);
+}
+
+/* ABOUT - MOBILE FIRST */
+
+.about {
+    padding: var(--space-xxl) 0;
+}
+
+/* Distribución del texto y la imagen */
+
+.about__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+/* Distribución del contenido */
+
+.about__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+}
+
+.about__img {
+    width: 100%;
+    max-width: 24rem;
+}
+
+/* Botón Leer más */
+
+.about__button {
+    display: inline-block;
+    background-color: var(--coral-oscuro);
+    color: var(--white);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-button);
+    font-weight: 700;
+}
+
+
+
+/* PLANES - MOBILE FIRST */
+
+.plans{
+    padding: var(--space-xxl) 0;
+    background-color: var(--coral-suave);
+}
+
+.plans__container{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.plans__tittle{
+    text-align: center;
+}
+
+.plans__list{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+
+}
+
+.plans__card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    overflow: hidden; /* la imagen no salga de las esquinas resondeadas*/
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /*Sombra alrededor*/
+}
+
+.plans__img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover; /*cubran toda su caja sin deformarse, recortándolas cuando sea necesario.*/
+}
+
+.plans__title{
+    text-align: center;
+}
+
+.plans__subtitle {
+    color: var(--azul);
+}
+
+.plans__content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md); /*espacio entre bloques*/
+    padding: var(--space-lg); /*espacio interior por los 4 lados del contenedor*/
+    flex: 1; /*como te comportas individualmente.plans__content puede crecer para ocupar el espacio disponible dentro de su padre .plans__card.*/
+
+}
+
+.plans__button {
+    background-color: var(--azul);
+    color: var(--white);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-button);
+    font-weight: 700;
+    width: 70%;
+    text-align: center;
+    margin-top: auto;
+}
+
+
+
+
+
+
+/*BANNER - MOBILE FIRST*/
+   .banner {
+    background-color: var(--azul);
+    padding: var(--space-xxl) 0;
+    text-align: center;
+}
+
+.banner__title {
+    color: var(--white);
+}
+  
+
+
+
+/*GALERÍA - MOBILE FIRST*/
+
+.gallery {
+    padding: var(--space-xxl) 0;
+}
+
+.gallery__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.gallery__title {
+    text-align: center;
+}
+
+.gallery__list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.about {
+    display: flex;
+    flex-wrap: wrap; /*permite que las imágenes que no caben en una fila pasen a la siguiente.*/
+    gap: var(--space-sm);
+}
+
+/*Calculamos anchura de las imágenes
+0	flex-grow	No crecer
+0	flex-shrink	No encoger
+calc(...)	flex-basis	Anchura inicial calculada*/
+
+.gallery__img {
+    flex: 0 0 calc((100% - var(--space-sm)) / 2);
+    min-width: 0;
+    aspect-ratio: var(--gallery-ratio);
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+
+
+/*TECNOLOGÍAS - MOBILE FIRST */
+
+.skills {
+    padding: var(--space-xxl) 0;
+    background-color: var(--coral-suave);
+}
+
+.skills__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.skills__title {
+    text-align: center;
+}
+
+.skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /*Para que el ultimo elemento quede centrado o justify-content: flex-start a la derecha*/
+    gap: var(--space-md);
+}
+
+.skills__item {
+    flex: 0 0 calc((100% - 2 * var(--space-md)) / 3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.skills__img {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain; /* sin frecorte*/
+}
+
+.skills__name {
+    font-weight: 600;
+    text-align: center;
+}
+
+
+
+
+/* CONTACTO - MOBILE FIRST */
+
+.contact {
+    padding: var(--space-xxl) 0;
+    background-color: var(--coral-suave);
+}
+
+.contact__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.contact__title {
+    text-align: center;
+}
+
+.contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.contact__label {
+    font-weight: 600;
+}
+
+.contact__input,
+.contact__textarea {
+    width: 100%;
+    padding: var(--space-md);
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    background-color: var(--white);
+    color: var(--texto-principal);
+}
+
+/*aumentar la altura del campo de mensaje, pero evita que el usuario modifique su anchura*/
+.contact__textarea {
+    resize: vertical;
+}
+
+.contact__button {
+    background-color: var(--azul);
+    color: var(--white);
+    padding: var(--space-sm) var(--space-lg);
+    border: none;
+    border-radius: var(--radius-button);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* FOOTER - MOBILE FIRST*/
+
+.footer {
+    background-color: var(--coral-oscuro);
+    color: var(--white);
+    padding: var(--space-xl) 0;
+}
+
+.footer__container {
+    display: flex;
+    flex-direction: column-reverse;/* mostramos primero la imagen*/
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.footer__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+}
+
+.footer__social {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+}
+
+.footer__icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    font-size: 1.25rem;
+}
+
+.footer__img {
+    width: 100%;
+    max-width: var(--footer-img-width);
+}
+
+
+
+
+/* RESPONSIVE - TABLET Y DESKTOP */
+
+@media (min-width: 768px) {
+
+     /* TIPOGRAFÍA */
+
+    :root {
+        --fs-h1: 3.5rem;
+        --fs-h2: 2.1rem;
+    }
+
+    /* HEADER */
+
+    .header__container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .header__list {
+        flex-direction: row;
+        gap: var(--space-lg);
+    }
+
+    /* HERO */
+
+    .hero__container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .hero__content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hero__img {
+        width: 40%;
+    }
+
+    /* ABOUT */
+
+    .about__container {
+        flex-direction: row;
+    }
+
+    .about__content {
+        flex: 1;
+        min-width: 0;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .about__img {
+        width: 40%;
+    }
+
+    /* PLANES DE FORMACIÓN */
+
+    .plans__list {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .plans__card {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Ajustamos el botón para pantallas intermedias */
+
+    .plans__button {
+        width: 100%;
+        padding: var(--space-sm);
+    }
+
+
+    /* GALERÍA - 3 IMÁGENES POR FILA */
+
+    .gallery__img {
+        flex-basis: calc(
+            (100% - 2 * var(--space-sm)) / 3
+        );
+    }
+
+    /* TECNOLOGÍAS - 4 ELEMENTOS POR FILA */
+
+    .skills__item {
+        flex-basis: calc((100% - 3 * var(--space-md)) / 4
+        );
+    }
+
+    /* FORMULARIO DE CONTACTO */
+
+    .contact__field {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .contact__label {
+        flex: 0 0 7rem;
+        padding-top: var(--space-md);
+    }
+
+    .contact__input,
+    .contact__textarea {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contact__button {
+        align-self: center;
+        width: 12rem;
+    }
+
+    /* FOOTER */
+
+    .footer__container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .footer__content {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .footer__nav {
+        flex-direction: row;
+        gap: var(--space-md);
+    }
+
+    
+
+    
+
+}
